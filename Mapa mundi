@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Mundial Interactivo - Gen AMY1</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#081526;
+    font-family:Arial, Helvetica, sans-serif;
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    color:#f4c542;
+    margin-bottom:5px;
+}
+
+h2{
+    color:#8dc7ff;
+    font-weight:normal;
+}
+
+#map-container{
+    position:relative;
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+}
+
+svg{
+    width:100%;
+    height:auto;
+}
+
+.continent{
+    transition:0.4s;
+    cursor:pointer;
+}
+
+.continent:hover{
+    filter:brightness(1.2);
+}
+
+#tooltip{
+    position:absolute;
+    background:rgba(0,0,0,0.9);
+    color:white;
+    padding:15px;
+    border-radius:10px;
+    display:none;
+    width:280px;
+    z-index:100;
+    border:2px solid gold;
+}
+
+.peru-highlight{
+    fill:#FFD700 !important;
+    stroke:#fff;
+    stroke-width:2;
+}
+
+.info-panel{
+    background:#0f2342;
+    margin:20px auto;
+    max-width:1200px;
+    padding:20px;
+    border-radius:15px;
+    border:1px solid #1d4f88;
+}
+
+.info-panel h3{
+    color:#f4c542;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>MAPA MUNDIAL INTERACTIVO</h1>
+    <h2>Promedio de copias del gen de la amilasa (AMY1)</h2>
+</header>
+
+<div id="map-container">
+
+<div id="tooltip"></div>
+
+<svg viewBox="0 0 1200 600">
+
+```
+<!-- América del Norte -->
+<path id="norteamerica"
+class="continent"
+fill="#3f8f4a"
+d="M100,100 L250,80 L300,200 L180,250 L80,180 Z"/>
+
+<!-- Centroamérica -->
+<path id="centroamerica"
+class="continent"
+fill="#31a6c7"
+d="M250,250 L330,260 L320,290 L240,280 Z"/>
+
+<!-- Perú / Andes -->
+<path id="peru"
+class="continent"
+fill="#c88b00"
+d="M310,290 L360,280 L370,420 L330,440 L290,360 Z"/>
+
+<!-- Europa -->
+<path id="europa"
+class="continent"
+fill="#4b83d6"
+d="M580,120 L700,100 L720,200 L600,220 Z"/>
+
+<!-- África -->
+<path id="africa"
+class="continent"
+fill="#a76d22"
+d="M620,230 L750,240 L760,420 L640,430 Z"/>
+
+<!-- Asia -->
+<path id="asia"
+class="continent"
+fill="#8b5ad4"
+d="M720,90 L1050,100 L1080,280 L760,280 Z"/>
+
+<!-- Oceanía -->
+<path id="oceania"
+class="continent"
+fill="#4fa39d"
+d="M980,350 L1100,350 L1120,450 L990,440 Z"/>
+
+<!-- Etiquetas -->
+
+<text x="120" y="70" fill="white">AMÉRICA DEL NORTE</text>
+<text x="240" y="235" fill="white">CENTROAMÉRICA</text>
+<text x="290" y="270" fill="white">PERÚ / ANDES</text>
+<text x="620" y="90" fill="white">EUROPA</text>
+<text x="660" y="220" fill="white">ÁFRICA</text>
+<text x="850" y="70" fill="white">ASIA</text>
+<text x="1010" y="330" fill="white">OCEANÍA</text>
+```
+
+</svg>
+
+</div>
+
+<div class="info-panel">
+    <h3>Dato clave</h3>
+
+```
+<p>
+La saliva andina posee una
+<strong>"central de energía molecular"</strong>
+asociada a una elevada cantidad de copias del gen AMY1.
+</p>
+
+<p>
+Al pasar el cursor sobre las regiones del mapa se muestran
+los promedios observados en diferentes poblaciones.
+</p>
+```
+
+</div>
+
+<script>
+
+const tooltip = document.getElementById("tooltip");
+
+const data = {
+
+    peru:{
+        titulo:"Perú / Andes",
+        copias:"10+ copias",
+        detalle:"Récord mundial. Poblaciones andinas presentan algunos de los valores más altos reportados para AMY1."
+    },
+
+    europa:{
+        titulo:"Europa",
+        copias:"4 copias",
+        detalle:"Promedio menor respecto a poblaciones andinas."
+    },
+
+    centroamerica:{
+        titulo:"Centroamérica",
+        copias:"4 copias",
+        detalle:"Valores intermedios reportados."
+    },
+
+    norteamerica:{
+        titulo:"América del Norte",
+        copias:"4 copias",
+        detalle:"Promedio observado en diversas poblaciones."
+    },
+
+    asia:{
+        titulo:"Asia",
+        copias:"6 copias",
+        detalle:"Valores generalmente superiores a Europa."
+    },
+
+    africa:{
+        titulo:"África",
+        copias:"4 copias",
+        detalle:"Variabilidad genética según la población."
+    },
+
+    oceania:{
+        titulo:"Oceanía",
+        copias:"4 copias",
+        detalle:"Promedios moderados."
+    }
+};
+
+Object.keys(data).forEach(id => {
+
+    const region = document.getElementById(id);
+
+    region.addEventListener("mousemove",(e)=>{
+
+        tooltip.style.display="block";
+        tooltip.style.left=(e.pageX+20)+"px";
+        tooltip.style.top=(e.pageY-20)+"px";
+
+        tooltip.innerHTML=
+        `<h3>${data[id].titulo}</h3>
+         <p><strong>${data[id].copias}</strong></p>
+         <p>${data[id].detalle}</p>`;
+    });
+
+    region.addEventListener("mouseleave",()=>{
+
+        tooltip.style.display="none";
+    });
+});
+
+const peru = document.getElementById("peru");
+
+peru.addEventListener("mouseenter",()=>{
+
+    peru.classList.add("peru-highlight");
+});
+
+peru.addEventListener("mouseleave",()=>{
+
+    peru.classList.remove("peru-highlight");
+});
+
+</script>
+
+</body>
+</html>
